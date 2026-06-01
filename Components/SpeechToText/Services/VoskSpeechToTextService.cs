@@ -10,12 +10,12 @@ public class VoskSpeechToTextService(string language, string tempFolder, bool sk
 {
     private static readonly Dictionary<string, (string url, string name)> ModelMap = new()
     {
-        { "en", ("https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip", "vosk-model-small-en-us-0.15") },
-        { "it", ("https://alphacephei.com/vosk/models/vosk-model-small-it-0.22.zip", "vosk-model-small-it-0.22") },
-        { "fr", ("https://alphacephei.com/vosk/models/vosk-model-small-fr-0.22.zip", "vosk-model-small-fr-0.22") },
-        { "es", ("https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip", "vosk-model-small-es-0.42") },
-        { "de", ("https://alphacephei.com/vosk/models/vosk-model-small-de-0.15.zip", "vosk-model-small-de-0.15") },
-        { "cn", ("https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip", "vosk-model-small-cn-0.22") }
+        { "en", ("https://alphacephei.com/vosk/models/vosk-model-en-us-0.22.zip", "vosk-model-en-us-0.22") },
+        { "it", ("https://alphacephei.com/vosk/models/vosk-model-it-0.22.zip", "vosk-model-it-0.22") },
+        { "fr", ("https://alphacephei.com/vosk/models/vosk-model-fr-0.22.zip", "vosk-model-fr-0.22") },
+        { "es", ("https://alphacephei.com/vosk/models/vosk-model-es-0.42.zip", "vosk-model-es-0.42") },
+        { "de", ("https://alphacephei.com/vosk/models/vosk-model-de-0.21.zip", "vosk-model-de-0.21") },
+        { "cn", ("https://alphacephei.com/vosk/models/vosk-model-cn-0.22.zip", "vosk-model-cn-0.22") }
     };
 
     public async Task<TranscriptionResponse> TranscribeAsync(Stream audioStream)
@@ -116,7 +116,7 @@ public class VoskSpeechToTextService(string language, string tempFolder, bool sk
         if (!File.Exists(zipPath))
         {
             Console.WriteLine($"Downloading Vosk model ({zipName}) to {zipPath}...");
-            using var client = new HttpClient();
+            using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(30) };
             var data = await client.GetByteArrayAsync(url);
             await File.WriteAllBytesAsync(zipPath, data);
             Console.WriteLine("Model downloaded.");
