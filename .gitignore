@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.doccache
+*.suo
+
+# Temp, Input, Output and archive folders
+Temp/
+Input/
+Output/
+archive/
+
+# Whisper Models
+*.bin
+
+# User Secrets
+secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db
