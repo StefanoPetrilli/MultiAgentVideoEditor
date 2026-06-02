@@ -1,8 +1,8 @@
-using AgenticVideoEditor.Components.SpeechToText.Models;
+using MultiAgentVideoEditor.Components.SpeechToText.Models;
 using Whisper.net;
 using Whisper.net.Ggml;
 
-namespace AgenticVideoEditor.Components.SpeechToText.Services;
+namespace MultiAgentVideoEditor.Components.SpeechToText.Services;
 
 public class SpeechToTextService(string modelsFolder) : ISpeechToTextService
 {

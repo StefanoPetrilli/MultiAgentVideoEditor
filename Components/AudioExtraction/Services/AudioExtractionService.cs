@@ -1,7 +1,7 @@
 using FFMpegCore;
 using FFMpegCore.Pipes;
 
-namespace AgenticVideoEditor.Components.AudioExtraction.Services;
+namespace MultiAgentVideoEditor.Components.AudioExtraction.Services;
 
 public class AudioExtractionService : IAudioExtractionService
 {

@@ -1,6 +1,6 @@
-using AgenticVideoEditor.Components.TopicAnalysis.Models;
+using MultiAgentVideoEditor.Components.TopicAnalysis.Models;
 
-namespace AgenticVideoEditor.Components.TopicAnalysis.Repositories;
+namespace MultiAgentVideoEditor.Components.TopicAnalysis.Repositories;
 
 public interface ITopicRepository
 {

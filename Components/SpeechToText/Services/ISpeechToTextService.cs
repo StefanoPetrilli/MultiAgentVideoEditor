@@ -1,6 +1,6 @@
-using AgenticVideoEditor.Components.SpeechToText.Models;
+using MultiAgentVideoEditor.Components.SpeechToText.Models;
 
-namespace AgenticVideoEditor.Components.SpeechToText.Services;
+namespace MultiAgentVideoEditor.Components.SpeechToText.Services;
 
 public interface ISpeechToTextService
 {

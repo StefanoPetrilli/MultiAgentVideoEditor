@@ -1,16 +1,16 @@
 using System.Text.Json;
-using AgenticVideoEditor.Components.SpeechToText.Models;
-using AgenticVideoEditor.Components.TopicAnalysis.Models;
-using AgenticVideoEditor.Components.VideoEditing.Models;
-using AgenticVideoEditor.Components.VideoEditing.Repositories;
-using AgenticVideoEditor.Utils;
+using MultiAgentVideoEditor.Components.SpeechToText.Models;
+using MultiAgentVideoEditor.Components.TopicAnalysis.Models;
+using MultiAgentVideoEditor.Components.VideoEditing.Models;
+using MultiAgentVideoEditor.Components.VideoEditing.Repositories;
+using MultiAgentVideoEditor.Utils;
 using Microsoft.Agents.AI;
 using Microsoft.Agents.AI.Workflows;
 using Microsoft.Extensions.AI;
 using OpenAI;
 using System.ClientModel;
 
-namespace AgenticVideoEditor.Components.VideoEditing.Services;
+namespace MultiAgentVideoEditor.Components.VideoEditing.Services;
 
 public class EditorReviewerWorkflowService(
     IEditorAgentService editorService,

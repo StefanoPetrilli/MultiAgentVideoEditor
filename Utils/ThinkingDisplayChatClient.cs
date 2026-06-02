@@ -4,7 +4,7 @@ using System.ClientModel.Primitives;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 
-namespace AgenticVideoEditor.Utils;
+namespace MultiAgentVideoEditor.Utils;
 
 public class ThinkingDisplayChatClient(MEAI.IChatClient innerClient) : MEAI.DelegatingChatClient(innerClient)
 {

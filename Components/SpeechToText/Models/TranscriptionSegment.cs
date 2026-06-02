@@ -1,4 +1,4 @@
-namespace AgenticVideoEditor.Components.SpeechToText.Models;
+namespace MultiAgentVideoEditor.Components.SpeechToText.Models;
 
 public class TranscriptionSegment
 {

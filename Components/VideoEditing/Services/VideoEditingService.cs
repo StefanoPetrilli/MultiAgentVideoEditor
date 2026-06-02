@@ -1,10 +1,10 @@
 using System.Text;
 using System.Globalization;
 using System.Linq;
-using AgenticVideoEditor.Components.VideoEditing.Models;
+using MultiAgentVideoEditor.Components.VideoEditing.Models;
 using FFMpegCore;
 
-namespace AgenticVideoEditor.Components.VideoEditing.Services;
+namespace MultiAgentVideoEditor.Components.VideoEditing.Services;
 
 public class VideoEditingService(string outputFolder) : IVideoEditingService
 {

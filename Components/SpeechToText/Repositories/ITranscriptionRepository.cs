@@ -1,6 +1,6 @@
-using AgenticVideoEditor.Components.SpeechToText.Models;
+using MultiAgentVideoEditor.Components.SpeechToText.Models;
 
-namespace AgenticVideoEditor.Components.SpeechToText.Repositories;
+namespace MultiAgentVideoEditor.Components.SpeechToText.Repositories;
 
 public interface ITranscriptionRepository
 {

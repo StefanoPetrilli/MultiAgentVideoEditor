@@ -1,4 +1,4 @@
-namespace AgenticVideoEditor.Components.AudioExtraction.Repositories;
+namespace MultiAgentVideoEditor.Components.AudioExtraction.Repositories;
 
 public interface IAudioRepository
 {

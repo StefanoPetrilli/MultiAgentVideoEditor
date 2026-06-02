@@ -1,10 +1,10 @@
 using System.Text.Json;
-using AgenticVideoEditor.Components.SpeechToText.Models;
-using AgenticVideoEditor.Components.SpeechToText.Repositories;
+using MultiAgentVideoEditor.Components.SpeechToText.Models;
+using MultiAgentVideoEditor.Components.SpeechToText.Repositories;
 using Vosk;
 using System.IO.Compression;
 
-namespace AgenticVideoEditor.Components.SpeechToText.Services;
+namespace MultiAgentVideoEditor.Components.SpeechToText.Services;
 
 public class VoskSpeechToTextService(string language, string tempFolder, bool skipTranscription, ITranscriptionRepository transcriptionRepository) : ISpeechToTextService
 {

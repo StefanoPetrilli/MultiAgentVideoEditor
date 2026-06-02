@@ -1,9 +1,9 @@
-using AgenticVideoEditor.Components.SpeechToText.Models;
-using AgenticVideoEditor.Components.TopicAnalysis.Models;
+using MultiAgentVideoEditor.Components.SpeechToText.Models;
+using MultiAgentVideoEditor.Components.TopicAnalysis.Models;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 
-namespace AgenticVideoEditor.Components.TopicAnalysis.Services;
+namespace MultiAgentVideoEditor.Components.TopicAnalysis.Services;
 
 public interface ITopicAgentService
 {

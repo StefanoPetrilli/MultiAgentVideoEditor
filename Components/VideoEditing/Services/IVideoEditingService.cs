@@ -1,6 +1,6 @@
-using AgenticVideoEditor.Components.VideoEditing.Models;
+using MultiAgentVideoEditor.Components.VideoEditing.Models;
 
-namespace AgenticVideoEditor.Components.VideoEditing.Services;
+namespace MultiAgentVideoEditor.Components.VideoEditing.Services;
 
 public interface IVideoEditingService
 {

@@ -1,7 +1,7 @@
 using System.Text.Json;
-using AgenticVideoEditor.Components.SpeechToText.Models;
+using MultiAgentVideoEditor.Components.SpeechToText.Models;
 
-namespace AgenticVideoEditor.Components.SpeechToText.Repositories;
+namespace MultiAgentVideoEditor.Components.SpeechToText.Repositories;
 
 public class TranscriptionRepository(string outputFolder) : ITranscriptionRepository
 {

@@ -1,4 +1,4 @@
-namespace AgenticVideoEditor.Components.TopicAnalysis.Models;
+namespace MultiAgentVideoEditor.Components.TopicAnalysis.Models;
 
 public class VideoTopicAnalysis
 {

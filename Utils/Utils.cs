@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace AgenticVideoEditor.Utils;
+namespace MultiAgentVideoEditor.Utils;
 
 public static partial class JsonUtils
 {

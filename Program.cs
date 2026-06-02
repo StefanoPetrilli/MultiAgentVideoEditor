@@ -1,22 +1,22 @@
-using AgenticVideoEditor.Components.AudioExtraction.Services;
-using AgenticVideoEditor.Components.SpeechToText.Services;
-using AgenticVideoEditor.Components.TopicAnalysis.Services;
-using AgenticVideoEditor.Components.VideoEditing.Services;
-using AgenticVideoEditor.Extensions;
-using AgenticVideoEditor.Models;
-using AgenticVideoEditor.Utils;
+using MultiAgentVideoEditor.Components.AudioExtraction.Services;
+using MultiAgentVideoEditor.Components.SpeechToText.Services;
+using MultiAgentVideoEditor.Components.TopicAnalysis.Services;
+using MultiAgentVideoEditor.Components.VideoEditing.Services;
+using MultiAgentVideoEditor.Extensions;
+using MultiAgentVideoEditor.Models;
+using MultiAgentVideoEditor.Utils;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 var builder = Host.CreateApplicationBuilder(args);
 
 builder
-    .AddAgenticVideoEditorConfiguration()
-    .AddAgenticVideoEditorServices();
+    .AddMultiAgentVideoEditorConfiguration()
+    .AddMultiAgentVideoEditorServices();
 
 using IHost host = builder.Build();
 
-var settings = host.Services.GetRequiredService<AgenticVideoEditorSettings>();
+var settings = host.Services.GetRequiredService<MultiAgentVideoEditorSettings>();
 
 if (string.IsNullOrEmpty(settings.OpenRouterApiKey))
 {

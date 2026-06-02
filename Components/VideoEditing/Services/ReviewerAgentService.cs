@@ -1,7 +1,7 @@
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 
-namespace AgenticVideoEditor.Components.VideoEditing.Services;
+namespace MultiAgentVideoEditor.Components.VideoEditing.Services;
 
 public class ReviewerAgentService(int targetDurationSeconds) : IReviewerAgentService
 {

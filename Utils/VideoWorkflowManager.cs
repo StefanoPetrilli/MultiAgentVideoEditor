@@ -2,7 +2,7 @@ using Microsoft.Agents.AI;
 using Microsoft.Agents.AI.Workflows;
 using Microsoft.Extensions.AI;
 
-namespace AgenticVideoEditor.Utils;
+namespace MultiAgentVideoEditor.Utils;
 
 public class VideoWorkflowManager(IReadOnlyList<AIAgent> agents) : RoundRobinGroupChatManager(agents)
 {

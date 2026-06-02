@@ -1,4 +1,4 @@
-namespace AgenticVideoEditor.Components.AudioExtraction.Services;
+namespace MultiAgentVideoEditor.Components.AudioExtraction.Services;
 
 public interface IAudioExtractionService
 {

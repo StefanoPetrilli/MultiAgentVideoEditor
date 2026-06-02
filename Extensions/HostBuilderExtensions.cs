@@ -1,26 +1,26 @@
-using AgenticVideoEditor.Components.AudioExtraction.Services;
-using AgenticVideoEditor.Components.SpeechToText.Repositories;
-using AgenticVideoEditor.Components.SpeechToText.Services;
-using AgenticVideoEditor.Components.TopicAnalysis.Repositories;
-using AgenticVideoEditor.Components.TopicAnalysis.Services;
-using AgenticVideoEditor.Components.VideoEditing.Repositories;
-using AgenticVideoEditor.Components.VideoEditing.Services;
-using AgenticVideoEditor.Models;
+using MultiAgentVideoEditor.Components.AudioExtraction.Services;
+using MultiAgentVideoEditor.Components.SpeechToText.Repositories;
+using MultiAgentVideoEditor.Components.SpeechToText.Services;
+using MultiAgentVideoEditor.Components.TopicAnalysis.Repositories;
+using MultiAgentVideoEditor.Components.TopicAnalysis.Services;
+using MultiAgentVideoEditor.Components.VideoEditing.Repositories;
+using MultiAgentVideoEditor.Components.VideoEditing.Services;
+using MultiAgentVideoEditor.Models;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
-namespace AgenticVideoEditor.Extensions;
+namespace MultiAgentVideoEditor.Extensions;
 
 public static class HostBuilderExtensions
 {
-    public static IHostApplicationBuilder AddAgenticVideoEditorConfiguration(this IHostApplicationBuilder builder)
+    public static IHostApplicationBuilder AddMultiAgentVideoEditorConfiguration(this IHostApplicationBuilder builder)
     {
         builder.Configuration.AddUserSecrets<Program>(optional: true);
-        builder.Services.Configure<AgenticVideoEditorSettings>(builder.Configuration.GetSection("AgenticVideoEditor"));
+        builder.Services.Configure<MultiAgentVideoEditorSettings>(builder.Configuration.GetSection("MultiAgentVideoEditor"));
 
-        builder.Services.PostConfigure<AgenticVideoEditorSettings>(options =>
+        builder.Services.PostConfigure<MultiAgentVideoEditorSettings>(options =>
         {
             if (string.IsNullOrEmpty(options.OpenRouterApiKey))
             {
@@ -31,16 +31,16 @@ public static class HostBuilderExtensions
         return builder;
     }
 
-    public static IHostApplicationBuilder AddAgenticVideoEditorServices(this IHostApplicationBuilder builder)
+    public static IHostApplicationBuilder AddMultiAgentVideoEditorServices(this IHostApplicationBuilder builder)
     {
-        builder.Services.AddSingleton(sp => sp.GetRequiredService<IOptions<AgenticVideoEditorSettings>>().Value);
+        builder.Services.AddSingleton(sp => sp.GetRequiredService<IOptions<MultiAgentVideoEditorSettings>>().Value);
         builder.Services.AddSingleton<IAudioExtractionService, AudioExtractionService>();
 
         builder.Services.AddSingleton<ITranscriptionRepository>(sp =>
-            new TranscriptionRepository(sp.GetRequiredService<AgenticVideoEditorSettings>().OutputFolder));
+            new TranscriptionRepository(sp.GetRequiredService<MultiAgentVideoEditorSettings>().OutputFolder));
         builder.Services.AddSingleton<ISpeechToTextService>(sp =>
         {
-            var settings = sp.GetRequiredService<AgenticVideoEditorSettings>();
+            var settings = sp.GetRequiredService<MultiAgentVideoEditorSettings>();
             return new VoskSpeechToTextService(
                 settings.Language,
                 settings.TempFolder,
@@ -49,10 +49,10 @@ public static class HostBuilderExtensions
         });
 
         builder.Services.AddSingleton<ITopicRepository>(sp =>
-            new TopicRepository(sp.GetRequiredService<AgenticVideoEditorSettings>().OutputFolder));
+            new TopicRepository(sp.GetRequiredService<MultiAgentVideoEditorSettings>().OutputFolder));
         builder.Services.AddSingleton<ITopicAgentService>(sp =>
         {
-            var settings = sp.GetRequiredService<AgenticVideoEditorSettings>();
+            var settings = sp.GetRequiredService<MultiAgentVideoEditorSettings>();
             return new TopicAgentService(
                 settings.OpenRouterApiKey ?? "",
                 settings.OpenRouterEndpoint,
@@ -63,16 +63,16 @@ public static class HostBuilderExtensions
         builder.Services.AddSingleton<IEditorResultRepository, EditorResultRepository>();
         builder.Services.AddSingleton<IEditorAgentService>(sp =>
         {
-            var settings = sp.GetRequiredService<AgenticVideoEditorSettings>();
+            var settings = sp.GetRequiredService<MultiAgentVideoEditorSettings>();
             return new EditorAgentService(settings.OpenRouterApiKey ?? "", settings.OpenRouterEndpoint, settings.EditorAgentModelName, settings.TargetDurationSeconds);
         });
         builder.Services.AddSingleton<IVideoEditingService>(sp =>
-            new VideoEditingService(sp.GetRequiredService<AgenticVideoEditorSettings>().OutputFolder));
+            new VideoEditingService(sp.GetRequiredService<MultiAgentVideoEditorSettings>().OutputFolder));
         builder.Services.AddSingleton<IReviewerAgentService>(sp =>
-            new ReviewerAgentService(sp.GetRequiredService<AgenticVideoEditorSettings>().TargetDurationSeconds));
+            new ReviewerAgentService(sp.GetRequiredService<MultiAgentVideoEditorSettings>().TargetDurationSeconds));
         builder.Services.AddSingleton<IEditorReviewerWorkflowService>(sp =>
         {
-            var settings = sp.GetRequiredService<AgenticVideoEditorSettings>();
+            var settings = sp.GetRequiredService<MultiAgentVideoEditorSettings>();
             return new EditorReviewerWorkflowService(
                 sp.GetRequiredService<IEditorAgentService>(),
                 sp.GetRequiredService<IReviewerAgentService>(),

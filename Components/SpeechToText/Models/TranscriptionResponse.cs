@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace AgenticVideoEditor.Components.SpeechToText.Models;
+namespace MultiAgentVideoEditor.Components.SpeechToText.Models;
 
 public class TranscriptionResponse
 {

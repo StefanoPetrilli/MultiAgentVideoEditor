@@ -1,8 +1,8 @@
-using AgenticVideoEditor.Components.SpeechToText.Models;
-using AgenticVideoEditor.Components.TopicAnalysis.Models;
-using AgenticVideoEditor.Components.VideoEditing.Models;
+using MultiAgentVideoEditor.Components.SpeechToText.Models;
+using MultiAgentVideoEditor.Components.TopicAnalysis.Models;
+using MultiAgentVideoEditor.Components.VideoEditing.Models;
 
-namespace AgenticVideoEditor.Components.VideoEditing.Services;
+namespace MultiAgentVideoEditor.Components.VideoEditing.Services;
 
 public interface IEditorReviewerWorkflowService
 {

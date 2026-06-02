@@ -1,4 +1,4 @@
-namespace AgenticVideoEditor.Components.VideoEditing.Models;
+namespace MultiAgentVideoEditor.Components.VideoEditing.Models;
 
 public class EditorSegment
 {

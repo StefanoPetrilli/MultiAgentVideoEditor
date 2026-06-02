@@ -1,14 +1,14 @@
 using System.Text.Json;
-using AgenticVideoEditor.Components.SpeechToText.Models;
-using AgenticVideoEditor.Components.TopicAnalysis.Models;
-using AgenticVideoEditor.Components.TopicAnalysis.Repositories;
-using AgenticVideoEditor.Utils;
+using MultiAgentVideoEditor.Components.SpeechToText.Models;
+using MultiAgentVideoEditor.Components.TopicAnalysis.Models;
+using MultiAgentVideoEditor.Components.TopicAnalysis.Repositories;
+using MultiAgentVideoEditor.Utils;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using OpenAI;
 using System.ClientModel;
 
-namespace AgenticVideoEditor.Components.TopicAnalysis.Services;
+namespace MultiAgentVideoEditor.Components.TopicAnalysis.Services;
 
 public class TopicAgentService(string openRouterApiKey, string openRouterEndpoint, string orchestratorAgentModelName, ITopicRepository topicRepository) : ITopicAgentService
 {

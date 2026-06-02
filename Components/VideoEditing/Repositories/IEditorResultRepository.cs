@@ -1,6 +1,6 @@
-using AgenticVideoEditor.Components.VideoEditing.Models;
+using MultiAgentVideoEditor.Components.VideoEditing.Models;
 
-namespace AgenticVideoEditor.Components.VideoEditing.Repositories;
+namespace MultiAgentVideoEditor.Components.VideoEditing.Repositories;
 
 public interface IEditorResultRepository
 {
